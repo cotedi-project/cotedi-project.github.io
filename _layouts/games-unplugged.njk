@@ -22,6 +22,7 @@ layout: index
 
   <div class="games-content">
 
+    {%- if pagination.pageNumber == 0 -%}
     <section class="games-section">
       <div class="unplugged-box">
         <h2 class="h3">Designed Activities</h2>
@@ -45,22 +46,42 @@ layout: index
         {%- endfor -%}
       </div>
     </section>
+    {%- endif -%}
 
     <section class="games-section">
       <div class="unplugged-box">
         <h2 class="h3">Activities in Schools</h2>
-        As part of the Erasmus+ CoTEDI project, we visit schools to carry out hands-on activities with children. These sessions allow us to test and validate educational programmes designed to foster the development of computational thinking. Working directly in classroom settings helps us ensure that our proposals are age-appropriate, engaging, and effective in real educational contexts.
-        Many of these activities are included in the book [Laboratorio de Pensamiento Computacional. Ideas y actividades en el aula](https://burjcdigital.urjc.es/bitstreams/2863c4f0-8853-4785-acc4-cbff78fe2f29/download), which provides step-by-step instructions for teachers to easily implement them in their own lessons.
-        {%- for post in collections.unplugged_school_overview -%}
-          <p>{{ post.data.description | striptags }}</p>
-        {%- endfor -%}
+        {%- if pagination.pageNumber == 0 -%}
+          {%- for post in collections.unplugged_school_overview -%}
+            <p>{{ post.data.description | striptags }}</p>
+          {%- endfor -%}
+        {%- endif -%}
+
         <div class="row g-4">
-          {%- for post in collections.unplugged_school | reverse -%}
+          {%- for post in schoolPosts -%}
             <div class="col-12 col-md-6 col-lg-4">
               {{ newsCard(post) }}
             </div>
           {%- endfor -%}
         </div>
+
+        {%- if pagination.hrefs.length > 1 -%}
+        <nav aria-label="Activities in schools pagination" class="mt-4">
+          <ul class="pagination justify-content-center mb-0">
+            {%- if pagination.href.previous -%}
+              <li class="page-item"><a class="page-link" href="{{ pagination.href.previous | url }}">Previous</a></li>
+            {%- endif -%}
+            {%- for href in pagination.hrefs -%}
+              <li class="page-item {% if loop.index0 == pagination.pageNumber %}active{% endif %}">
+                <a class="page-link" href="{{ href | url }}">{{ loop.index }}</a>
+              </li>
+            {%- endfor -%}
+            {%- if pagination.href.next -%}
+              <li class="page-item"><a class="page-link" href="{{ pagination.href.next | url }}">Next</a></li>
+            {%- endif -%}
+          </ul>
+        </nav>
+        {%- endif -%}
       </div>
     </section>
 
