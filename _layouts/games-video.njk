@@ -35,11 +35,36 @@ layout: index
           </div>
         {%- endfor -%}
       </div>
+    </section>
 
-      <p class="mt-4">
+    {%- if games.gamejam.all_games and games.gamejam.all_games.length -%}
+    <section class="games-section">
+      <h2 class="h3">More GameJam Entries</h2>
+      <div class="games-scroller" tabindex="0" role="region" aria-label="More GameJam entries, scroll sideways">
+        {%- for game in games.gamejam.all_games -%}
+          <article class="card shadow-sm scroller-card">
+            {%- if game.image -%}
+              <a href="{{ game.url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img class="card-img-top podium-img" src="{{ game.image | url }}" alt="{{ game.alt or game.title }}" loading="lazy" decoding="async">
+              </a>
+            {%- endif -%}
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title h6">{{ game.title }}</h3>
+              <a class="btn btn-outline-primary btn-sm mt-auto align-self-start bi bi-play-fill" href="{{ game.url }}" target="_blank" rel="noopener"> Play</a>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+
+      <p class="mt-3">
         <a class="bi bi-box-arrow-up-right" href="{{ games.gamejam.url }}" target="_blank" rel="noopener"> See all GameJam entries on itch.io</a>
       </p>
     </section>
+    {%- else -%}
+    <p class="mt-4">
+      <a class="bi bi-box-arrow-up-right" href="{{ games.gamejam.url }}" target="_blank" rel="noopener"> See all GameJam entries on itch.io</a>
+    </p>
+    {%- endif -%}
 
     <section class="games-section games-more">
       <h2>More Video Games</h2>

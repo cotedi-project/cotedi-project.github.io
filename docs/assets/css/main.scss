@@ -1498,3 +1498,24 @@ main article figcaption {
   line-height: 1;
   color: var(--bs-primary);
 }
+
+.games-scroller {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: .25rem .25rem 1rem;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: .25rem;
+  -webkit-overflow-scrolling: touch;
+}
+.games-scroller:focus-visible {
+  outline: 3px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+.scroller-card {
+  flex: 0 0 240px;
+  scroll-snap-align: start;
+}
+@media (min-width: 992px) {
+  .scroller-card { flex-basis: 260px; }
+}
